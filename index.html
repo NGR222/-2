@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Холмогоры</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="popup" class="popup">
+      <div class="popup__overlay"></div>
+      <div class="popup__content">
+        <button id="close-popup" class="popup__close" aria-label="Закрыть">
+          ×
+        </button>
+        <div class="popup__body">
+          <p></p>
+          <p>ИНН:</p>
+          <p>erid:</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="" target="_blank">
+      <article class="banner">
+        <button id="open-popup" class="popup-button">Реклама</button>
+
+        <img class="logo" src="logo.png" alt="" data-animate="1" />
+        <img class="magic" src="magic.png" alt="" data-animate="2" />
+
+        <div class="bottom">
+          <img class="title" src="title.png" alt="" data-animate="3" />
+          <div class="inform-block" data-animate="4">
+            <img
+              class="phone-number"
+              src="phoneNumber.png"
+              alt=""
+              data-animate="5"
+            />
+            <img class="website" src="website.png" alt="" data-animate="6" />
+            <img
+              class="logo-second"
+              src="logoSecond.png"
+              alt=""
+              data-animate="7"
+            />
+            <img class="disc" src="disc.png" alt="" data-animate="8" />
+          </div>
+        </div>
+      </article>
+    </a>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const popup = document.getElementById("popup");
+        const openBtn = document.getElementById("open-popup");
+        const closeBtn = document.getElementById("close-popup");
+
+        openBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          popup.classList.add("popup--open");
+          document.body.style.overflow = "hidden";
+        });
+
+        closeBtn.addEventListener("click", closePopup);
+
+        popup.addEventListener("click", (e) => {
+          if (
+            e.target === popup ||
+            e.target.classList.contains("popup__overlay")
+          ) {
+            closePopup();
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && popup.classList.contains("popup--open")) {
+            closePopup();
+          }
+        });
+
+        function closePopup() {
+          popup.classList.remove("popup--open");
+          document.body.style.overflow = "";
+        }
+      });
+    </script>
+    <script src="gsap.min.js"></script>
+    <script src="animation.js"></script>
+  </body>
+</html>

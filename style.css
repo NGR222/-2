@@ -1,0 +1,225 @@
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+li {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  color: currentColor;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+img {
+  padding: 0;
+  margin: 0;
+}
+
+.popup-button {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.601);
+  border-radius: 6px;
+  padding: 2px 2px;
+  cursor: pointer;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.popup-button:hover {
+  background: white;
+  color: #000;
+}
+
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+  z-index: 1000;
+}
+
+.popup--open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.popup__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.popup__content {
+  position: relative;
+  max-width: 400px;
+  width: 90%;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transform: translateY(20px);
+  opacity: 0;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+  margin: auto;
+  top: 30%;
+  transform: translateY(60px);
+}
+
+.popup--open .popup__content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.popup__close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 24px;
+  line-height: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  transition: color 0.2s;
+}
+
+.popup__close:hover {
+  color: #000;
+}
+
+.popup__body {
+  padding: 24px 24px 32px;
+  text-align: center;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.popup__body h2 {
+  font-size: 16px;
+  margin-bottom: 16px;
+  color: #000;
+}
+
+.banner {
+  position: relative;
+  max-inline-size: 280px;
+  block-size: clamp(49.125rem, 42.047rem + 94.375vw, 58.563rem);
+  background-image: url(back.png);
+  display: flex;
+  justify-content: space-between;
+  background-position: center;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.logo {
+  height: clamp(4.125rem, 0.485rem + 52.941vw, 9.75rem);
+}
+
+.magic {
+  position: absolute;
+  left: 0;
+  bottom: 137px;
+  z-index: 0;
+  height: clamp(18.125rem, 8.298rem + 142.941vw, 33.313rem);
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+.title {
+  margin-bottom: 31px;
+  width: clamp(6.563rem, 1.952rem + 67.059vw, 13.688rem);
+}
+
+.inform-block {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.phone-number {
+  width: clamp(6.5rem, 4.033rem + 35.882vw, 10.313rem);
+}
+
+.website {
+  width: clamp(6.5rem, 3.912rem + 37.647vw, 10.5rem);
+}
+
+.logo-second {
+  width: clamp(6.5rem, 3.912rem + 37.647vw, 10.5rem);
+}
+
+.disc {
+  width: clamp(6.688rem, 2.643rem + 58.824vw, 12.938rem);
+}
+
+@media (max-width: 110px) {
+  .banner {
+    display: none; 
+  }
+}
+
+
